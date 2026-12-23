@@ -1,5 +1,5 @@
-demands == 5.0.0
-python-dateutil == 2.9.0.post0
+demands < 6.0.0
+python-dateutil < 3.0.0
 yoconfig < 0.3.0
 yoconfigurator < 1.0.0
 
