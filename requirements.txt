@@ -4,7 +4,7 @@ yoconfig < 0.3.0
 yoconfigurator < 1.0.0
 
 # Development dependencies:
-isort == 9.0.2
-pytest == 9.1.1
-pytest-isort == 4.0.0
-pytest-spec == 6.1.0
+isort < 10.0.0
+pytest < 10.0.0
+pytest-isort < 5.0.0
+pytest-spec < 7.0.0

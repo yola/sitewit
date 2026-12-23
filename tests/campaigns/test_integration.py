@@ -5,7 +5,6 @@ from dateutil.parser import parse
 
 from sitewit.constants import (
     BillingTypes,
-    CampaignServiceTypes,
     CampaignTypes,
     SPEND_CHARGE_ITEM_TYPES,
 )
@@ -456,19 +455,6 @@ class TestListSubscriptions(BaseCampaignTestCase):
 
     def test_limits_returned_result_to_given_limit(self):
         self.assertEqual(len(self.subscriptions), 1)
-
-
-class TestRequestDIFMCampaignService(BaseCampaignTestCase):
-    """
-    SiteWitService.request_difm_campaign_service()
-    """
-
-    def setUp(self):
-        self.response = self.service.request_quickstart_campaign_service(
-            self.account_token, CampaignServiceTypes.QUICKSTART, uuid4().hex)
-
-    def test_returns_id(self):
-        self.assertIn('id', self.response)
 
 
 class TestRefillSearchCampaignSubscription(BaseCampaignTestCase):

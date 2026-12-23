@@ -1,8 +1,11 @@
 # [Changelog](https://github.com/yola/sitewit/releases)
 
-## 0.13.0
+## 1.0.0
 
 * Drops Python 2 support. Requires Python >= 3.12.
+* Removes `SitewitService.request_quickstart_campaign_service()`,
+  `CampaignServiceTypes` and `CAMPAIGN_SERVICES`: SiteWit no longer supports
+  the QuickStart campaign service endpoint.
 
 ## 0.12.0
 

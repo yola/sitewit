@@ -26,7 +26,6 @@ class PartnerTestCase(SitewitTestCase):
         'uiSettings': ['ShowMenu'],
         'features': [
             'SEM',
-            'Connect',
             'Analytics'
         ],
     }

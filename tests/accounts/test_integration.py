@@ -162,6 +162,10 @@ class TestUpdateAccount(AccountTestCase):
 
     field_translations = {'country_code': 'countryCode'}
 
+    # SiteWit returns partnerRemoteId as None on account creation
+    # and as '' on account retrieval.
+    ignored_fields = ('partnerRemoteId',)
+
     def setUp(self):
         service = SitewitService()
         self.created_account = self.create_account()
@@ -185,7 +189,8 @@ class TestUpdateAccount(AccountTestCase):
 
         for field in self.retrieved_account:
             if (field not in self.updated_fields and
-                    field not in self.field_translations.values()):
+                    field not in self.field_translations.values() and
+                    field not in self.ignored_fields):
                 response_field = self.field_translations.get(field, field)
                 self.assertEqual(
                     created_account[response_field],
