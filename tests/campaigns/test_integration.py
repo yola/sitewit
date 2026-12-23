@@ -5,7 +5,6 @@ from dateutil.parser import parse
 
 from sitewit.constants import (
     BillingTypes,
-    CampaignServiceTypes,
     CampaignTypes,
     SPEND_CHARGE_ITEM_TYPES,
 )
@@ -101,7 +100,7 @@ class TestGetCampaignBadAccountToken(BaseCampaignTestCase):
         self.assertHTTPErrorIsRaised(
             self.service.get_campaign, (
                 self.random_token, self.campaign_id),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestListCampaigns(BaseCampaignTestCase):
@@ -119,7 +118,7 @@ class TestListCampaignsBadAccountToken(BaseCampaignTestCase):
     def test_error_401_is_raised(self):
         self.assertHTTPErrorIsRaised(
             self.service.list_campaigns, (self.random_token,),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestDeleteCampaign(BaseCampaignTestCase):
@@ -242,7 +241,7 @@ class TestGetCampaignSubscriptionBadAccountToken(BaseCampaignTestCase):
         self.assertHTTPErrorIsRaised(
             self.service.get_campaign_subscription, (
                 self.random_token, self.campaign_id),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestListCampaignSubscriptions(BaseCampaignTestCase):
@@ -264,7 +263,7 @@ class TestListCampaignSubscriptionsBadAccountToken(BaseCampaignTestCase):
     def test_error_401_is_raised(self):
         self.assertHTTPErrorIsRaised(
             self.service.list_campaign_subscriptions, (self.random_token,),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestCancelSearchCampaignSubscription(BaseSubscriptionTestCase):
@@ -287,7 +286,7 @@ class TestCancelSearchCampaignSubscriptionBadAccountToken(
         self.assertHTTPErrorIsRaised(
             self.unsubscribe_method, (
                 self.random_token, self.campaign_id),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestCancelDisplayCampaignSubscriptionBadAccountToken(
@@ -456,19 +455,6 @@ class TestListSubscriptions(BaseCampaignTestCase):
 
     def test_limits_returned_result_to_given_limit(self):
         self.assertEqual(len(self.subscriptions), 1)
-
-
-class TestRequestDIFMCampaignService(BaseCampaignTestCase):
-    """
-    SiteWitService.request_difm_campaign_service()
-    """
-
-    def setUp(self):
-        self.response = self.service.request_quickstart_campaign_service(
-            self.account_token, CampaignServiceTypes.QUICKSTART, uuid4().hex)
-
-    def test_returns_id(self):
-        self.assertIn('id', self.response)
 
 
 class TestRefillSearchCampaignSubscription(BaseCampaignTestCase):

@@ -19,13 +19,12 @@ setup(
     classifiers=[
         'Environment :: Console',
         'Environment :: Web Environment',
-        'Programming Language :: Python :: 2',
-        'Programming Language :: Python :: 2.7',
         'Programming Language :: Python :: 3',
-        'Programming Language :: Python :: 3.5',
-        'Programming Language :: Python :: 3.6',
+        'Programming Language :: Python :: 3 :: Only',
+        'Programming Language :: Python :: 3.12',
         'Topic :: Software Development :: Libraries'
     ],
+    python_requires='>=3.12',
     install_requires=[
         'demands >= 4.0.0, < 6.0.0',
         'python-dateutil < 3.0.0',

@@ -5,7 +5,7 @@ from demands import HTTPServiceClient, HTTPServiceError  # NOQA
 from yoconfig import get_config
 
 import sitewit
-from sitewit.constants import BillingTypes, CAMPAIGN_SERVICES, CampaignTypes
+from sitewit.constants import BillingTypes, CampaignTypes
 
 _NEXT_CHARGE_PARAMETER_FORMAT = '%Y-%m-%d 23:59:59'
 
@@ -36,7 +36,7 @@ class SitewitService(HTTPServiceClient):
         self._partner_id = config['affiliate_id']
         self._partner_token = config['affiliate_token']
 
-        super(SitewitService, self).__init__(config.pop('api_url'), **config)
+        super().__init__(config.pop('api_url'), **config)
 
     def _get_account_auth_header(self, account_token):
         return self._compose_auth_header((
@@ -559,28 +559,6 @@ class SitewitService(HTTPServiceClient):
         """
         return self.delete(
             'api/subscription/refund/campaign/display/{}'.format(campaign_id),
-            headers=self._get_account_auth_header(account_token)).json()
-
-    def request_quickstart_campaign_service(
-            self, account_token, service_type, reference_id):
-        """Create a request for QuickStart campaign service.
-
-        Args:
-            account_token (str): account token.
-            service_type (str): type of the service to request.
-            reference_id (str): identifier of service request.
-
-        Returns:
-            Please see response format here:
-            https://sandboxpapi.sitewit.com/Help/Api/
-            POST-api-service-create-campaign-quickstart
-        """
-        data = {
-            'type': CAMPAIGN_SERVICES[service_type],
-            'referenceId': reference_id
-        }
-        return self.post(
-            'api/service/create/campaign/quickstart', json=data,
             headers=self._get_account_auth_header(account_token)).json()
 
     def create_partner(self, name, address, settings, remote_id=None):
