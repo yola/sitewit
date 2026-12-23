@@ -7,14 +7,14 @@ from dateutil.parser import parse
 from sitewit.services import SitewitService
 
 
-class User(object):
+class User:
     def __init__(self, name, email, token):
         self.name = name
         self.email = email
         self.token = token
 
 
-class SiteWitServiceModel(object):
+class SiteWitServiceModel:
     _sitewitservice = None
 
     @classmethod

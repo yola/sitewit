@@ -1,13 +1,13 @@
-class CampaignServiceTypes(object):
+class CampaignServiceTypes:
     QUICKSTART = 'quickstart'
 
 
-class BillingTypes(object):
+class BillingTypes:
     AUTOMATIC = 'Automatic'
     TRIGGERED = 'Triggered'
 
 
-class CampaignTypes(object):
+class CampaignTypes:
     DISPLAY = 'display'
     SEARCH = 'search'
 

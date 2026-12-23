@@ -1,5 +1,9 @@
 # [Changelog](https://github.com/yola/sitewit/releases)
 
+## 0.13.0
+
+* Drops Python 2 support. Requires Python >= 3.12.
+
 ## 0.12.0
 
 * Adds Python 3 as supported.

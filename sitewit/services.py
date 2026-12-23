@@ -36,7 +36,7 @@ class SitewitService(HTTPServiceClient):
         self._partner_id = config['affiliate_id']
         self._partner_token = config['affiliate_token']
 
-        super(SitewitService, self).__init__(config.pop('api_url'), **config)
+        super().__init__(config.pop('api_url'), **config)
 
     def _get_account_auth_header(self, account_token):
         return self._compose_auth_header((

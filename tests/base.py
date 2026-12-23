@@ -2,9 +2,9 @@ import base64
 import os
 import uuid
 from unittest import TestCase
+from unittest.mock import Mock
 
 from demands import HTTPServiceError
-from mock import Mock
 from yoconfig import configure
 from yoconfigurator.base import read_config
 

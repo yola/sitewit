@@ -1,6 +1,5 @@
 import uuid
-
-from mock import Mock, patch
+from unittest.mock import Mock, patch
 
 import sitewit.models
 from sitewit.models import Account

@@ -7,7 +7,7 @@ from tests.partners.base import PartnerTestCase
 from .base import AccountTestCase
 
 
-class FakeUser(object):
+class FakeUser:
     def __init__(self, user_id, name, partner_id, is_whitelabel=False,
                  email=None, preferences=None):
         self.id = user_id
@@ -149,7 +149,7 @@ class TestGetAccountDoesNotExist(AccountTestCase):
     def test_error_401_is_raised(self):
         self.assertHTTPErrorIsRaised(
             SitewitService().get_account, (self.random_token,),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestUpdateAccount(AccountTestCase):
@@ -209,10 +209,10 @@ class TestUpdateAccountBadRequest(AccountTestCase):
 
     def test_bad_request_error_is_raised(self):
         expected_error_details = {
-            u'ModelState': {
-                u'account.url': [u'Invalid Url']
+            'ModelState': {
+                'account.url': ['Invalid Url']
             },
-            u'Message': u'The request is invalid.'
+            'Message': 'The request is invalid.'
         }
 
         self.assertHTTPErrorIsRaised(
@@ -225,7 +225,7 @@ class TestUpdateAccountDoesNotExist(AccountTestCase):
         self.assertHTTPErrorIsRaised(
             SitewitService().update_account, (
                 self.random_token, 'aa', 'bb', 'cc'),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestDeleteAccount(AccountTestCase):
@@ -275,7 +275,7 @@ class TestDeleteAccountDoesNotExist(AccountTestCase):
     def test_error_401_is_raised(self):
         self.assertHTTPErrorIsRaised(
             SitewitService().delete_account, (self.random_token,),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class TestGenerateSSOToken(AccountTestCase):
@@ -300,7 +300,7 @@ class TestGenerateSSOTokenBadRequest(AccountTestCase):
         self.assertHTTPErrorIsRaised(
             SitewitService().generate_sso_token,
             (self.random_token, self.random_token),
-            401, {u'Message': u'Invalid SubPartner Identifier'})
+            401, {'Message': 'Invalid SubPartner Identifier'})
 
 
 class AccountAssociationWithNewUser(AccountTestCase):
